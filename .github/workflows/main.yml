@@ -1,0 +1,42 @@
+name: SYP
+
+on:
+  push:                # Jab bhi push hoga
+    branches: [ "main" ]
+  pull_request:        # Jab bhi PR aayega
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # GitHub ka Linux runner use hoga
+
+    steps:
+      # Step 1: Code checkout
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      # Step 2: Python setup (FastAPI backend ke liye)
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Python deps
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run backend tests
+        run: pytest
+
+      # Step 3: Node.js setup (React frontend ke liye)
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Node deps
+        run: npm install --legacy-peer-deps
+
+      - name: Build frontend
+        run: npm run build
